@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Sound Cat Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <h1>Sound Cat</h1>
+    </header>
+    <!-- Top area holds the deck, discard pile and controls -->
+    <div id="top-area">
+      <div id="deck-area">
+        <!-- Draw pile on the left -->
+        <div id="deck" class="card back" title="Draw pile"></div>
+        <!-- Two combination slots where players arrange cards to form a word/sound -->
+        <div id="slot1" class="card slot" title="First card slot"></div>
+        <div id="slot2" class="card slot" title="Second card slot"></div>
+        <!-- Keep the discard pile hidden; the game logic still uses it -->
+        <div id="discard" class="card back hidden" title="Discard pile"></div>
+      </div>
+      <!-- Status area holds the dictionary button and the turn indicator on a separate row -->
+      <div id="status-area">
+        <button id="dictionary-btn" title="View allowed CVC words">Dictionary</button>
+        <div id="turn-indicator"></div>
+      </div>
+      <!-- The peek area shows a temporary card when peeking at the next draw -->
+      <div id="peek-area" class="hidden"></div>
+    </div>
+    <!-- Player area shows the current player's hand and action buttons -->
+    <div id="player-area"></div>
+    <div id="controls">
+      <button id="skip-btn" disabled>Skip (Use Selected)</button>
+      <button id="end-turn-btn">End Turn (Draw)</button>
+    </div>
+  </div>
+  <!-- Dictionary modal -->
+  <div id="dictionary-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="close-dictionary" class="close-btn" title="Close dictionary">×</button>
+      <h2>Allowed CVC Words</h2>
+      <ul id="word-list"></ul>
+    </div>
+  </div>
+  <!-- Speech overlay for practising phonemes and words -->
+  <div id="speech-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <p id="speech-text">Say the sound…</p>
+      <button id="confirm-speech">Done</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

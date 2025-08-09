@@ -1,0 +1,376 @@
+/* General styling */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* deep radial gradient reminiscent of card-table surface */
+  background: radial-gradient(circle at center, #0d47a1 0%, #041e42 100%);
+  color: #f2f2f2;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  background: linear-gradient(90deg, #8e24aa, #1e88e5);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Layout for game */
+#game-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+#top-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+#deck-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Status area holds the dictionary button and turn indicator on a separate row.  This
+ * section sits below the deck area and centres its content horizontally. */
+#status-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+#turn-indicator {
+  font-weight: bold;
+  font-size: 18px;
+  margin-left: 16px;
+}
+
+/* Card styling */
+.card {
+  width: 80px;
+  height: 110px;
+  border-radius: 8px;
+  border: 2px solid #d388a5;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  color: #4a2c2a;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.back {
+  background: #f7d4e9;
+  color: #4a2c2a;
+  font-size: 28px;
+  border: 2px solid #d388a5;
+}
+
+.exploding {
+  background: #ffddd4;
+  border-color: #d45555;
+  color: #d45555;
+}
+
+.selected {
+  outline: 3px solid #4e8cff;
+}
+
+.highlight {
+  outline: 3px solid #3dc77e;
+}
+
+/* Player area */
+#player-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+  min-height: 140px;
+  width: 100%;
+}
+
+/* Controls */
+#controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#controls button {
+  padding: 8px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #8e24aa;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#controls button:hover:not(:disabled) {
+  background: #7b1fa2;
+}
+
+/* Dictionary modal and speech overlay */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  width: 80%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Close button inside modals */
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 24px;
+  cursor: pointer;
+  color: #888;
+  padding: 0;
+}
+.close-btn:hover {
+  color: #444;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Word list styling */
+#word-list {
+  list-style: none;
+  padding-left: 0;
+  column-count: 3;
+  column-gap: 20px;
+}
+
+#word-list li {
+  margin-bottom: 4px;
+  font-size: 16px;
+  color: #4a2c2a;
+}
+
+#dictionary-btn {
+  padding: 8px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1565c0;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#dictionary-btn:hover {
+  background: #0d47a1;
+}
+
+/* Peek area styling */
+#peek-area {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 80px;
+  height: 110px;
+  border-radius: 8px;
+  border: 2px dashed #999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  color: #999;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#peek-area.show {
+  display: flex;
+}
+
+/* ---------------------------------------------------------------------------
+ * The following overrides give the cards a colourful, UNO‑inspired look.
+ * These definitions are placed at the end of the stylesheet so they take
+ * precedence over the earlier declarations.  Cards now have larger
+ * dimensions, soft corners, bold borders and drop shadows.  Separate
+ * classes for letter and chunk cards assign unique gradients to each type,
+ * while exploding cards, the card backs and selection/highlight outlines
+ * also get bespoke styling.
+ */
+.card {
+  width: 90px;
+  height: 130px;
+  border-radius: 12px;
+  border: 3px solid #1e88e5;
+  font-size: 36px;
+  color: #222;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.4);
+}
+
+.letter-card {
+  background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%);
+  border-color: #2e7d32;
+  color: #ffffff;
+}
+
+.chunk-card {
+  background: linear-gradient(135deg, #f57f17 0%, #ffb300 100%);
+  border-color: #f9a825;
+  color: #ffffff;
+}
+
+.exploding {
+  background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+  border-color: #b71c1c;
+  color: #ffffff;
+}
+
+.back {
+  background: repeating-linear-gradient(45deg, #0d47a1 0, #0d47a1 12px, #042a5e 12px, #042a5e 24px);
+  color: #ffffff;
+  font-size: 28px;
+  /* override the entire border to match the base card border width */
+  border: 3px solid #0d47a1;
+}
+
+.selected {
+  box-shadow: 0 0 0 4px rgba(78, 140, 255, 0.8);
+}
+
+.highlight {
+  box-shadow: 0 0 0 4px rgba(61, 199, 126, 0.8);
+}
+
+/*
+ * Animations
+ *
+ * To provide visual feedback when cards are drawn or placed onto the table, we
+ * define a couple of keyframe animations.  A small pulse effect on the draw
+ * pile conveys that a card has been taken, while a subtle drop animation on
+ * the central slots signals that a card has been placed.  These classes are
+ * applied temporarily via JavaScript whenever the corresponding actions
+ * occur.  They revert automatically once the animation completes.
+ */
+
+@keyframes drawPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes placeCard {
+  0% { transform: translateY(-20px) scale(0.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Apply the pulse animation to the draw pile when drawing. */
+.draw-animation {
+  animation: drawPulse 0.4s ease-in-out;
+}
+
+/* Apply the drop animation to slots when a card is placed. */
+.place-animation {
+  animation: placeCard 0.4s ease-in-out;
+}
+
+/*
+ * Animated card clones
+ *
+ * These elements are generated on‑the‑fly via JavaScript to visually
+ * represent cards gliding from the draw pile to the player's hand or
+ * from a player's hand to the central slots.  They are positioned
+ * absolutely and inherit the standard card styling; their position,
+ * size and transform are managed dynamically by the script.
+ */
+.animated-card {
+  position: absolute;
+  border-radius: 12px;
+  border-width: 3px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  /* width and height are set via inline styles */
+}
+
+/*
+ * Slot styling
+ *
+ * Slots serve as placeholders in the centre area where players arrange cards
+ * to form a word or a sound.  When empty they appear as semi‑transparent
+ * dashed outlines; when populated they take on the appearance of the card
+ * they contain via `.letter-card` or `.chunk-card`.
+ */
+.slot {
+  background: rgba(255, 255, 255, 0.08);
+  border: 3px dashed rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 36px;
+  box-shadow: none;
+}
+
+/* When a slot is also a specific card type we reset the border style and drop shadow */
+.slot.letter-card, .slot.chunk-card, .slot.exploding {
+  border-width: 3px;
+  border-style: solid;
+  /* When filled, the slot inherits border colour from the card type */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
